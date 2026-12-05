@@ -14,7 +14,7 @@
   <a href="https://www.linkedin.com/in/arthkadiya/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
-  <a href="https://arth-portfolio.vercel.app">
+  <a href="https://arthkadiya.me/">
     <img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=58a6ff" alt="Portfolio"/>
   </a>
   <a href="mailto:arthpk09@gmail.com">
@@ -115,11 +115,13 @@ languages:
 
 <!-- Contribution Heatmap -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
-    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
-  </picture>
+  <a href="https://arthkadiya.me/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
+      <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
+    </picture>
+  </a>
 </p>
 
 <br/>
