@@ -113,31 +113,47 @@ languages:
   <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
-    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
-  </picture>
-</p>
+<br/>
 
-<p align="center">
-  <a href="https://github.com/arthist03?tab=overview&from=2026-01-01&to=2026-12-31">
-    <img src="https://img.shields.io/badge/2026-238636?style=for-the-badge" alt="2026 Contributions"/>
-  </a>
-  <a href="https://github.com/arthist03?tab=overview&from=2025-01-01&to=2025-12-31">
-    <img src="https://img.shields.io/badge/2025-161b22?style=for-the-badge" alt="2025 Contributions"/>
-  </a>
-  <a href="https://github.com/arthist03?tab=overview&from=2024-01-01&to=2024-12-31">
-    <img src="https://img.shields.io/badge/2024-161b22?style=for-the-badge" alt="2024 Contributions"/>
-  </a>
-  <a href="https://github.com/arthist03?tab=overview&from=2023-01-01&to=2023-12-31">
-    <img src="https://img.shields.io/badge/2023-161b22?style=for-the-badge" alt="2023 Contributions"/>
-  </a>
-  <a href="https://github.com/arthist03?tab=overview&from=2022-01-01&to=2022-12-31">
-    <img src="https://img.shields.io/badge/2022-161b22?style=for-the-badge" alt="2022 Contributions"/>
-  </a>
-</p>
+<details open>
+  <summary><b>🟢 2026 Contributions</b></summary>
+  <br/>
+  <p align="center">
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/contrib-2026.svg" alt="2026 GitHub Contributions" />
+  </p>
+</details>
+
+<details>
+  <summary><b>📅 2025 Contributions</b></summary>
+  <br/>
+  <p align="center">
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/contrib-2025.svg" alt="2025 GitHub Contributions" />
+  </p>
+</details>
+
+<details>
+  <summary><b>📅 2024 Contributions</b></summary>
+  <br/>
+  <p align="center">
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/contrib-2024.svg" alt="2024 GitHub Contributions" />
+  </p>
+</details>
+
+<details>
+  <summary><b>📅 2023 Contributions</b></summary>
+  <br/>
+  <p align="center">
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/contrib-2023.svg" alt="2023 GitHub Contributions" />
+  </p>
+</details>
+
+<details>
+  <summary><b>📅 2022 Contributions</b></summary>
+  <br/>
+  <p align="center">
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/contrib-2022.svg" alt="2022 GitHub Contributions" />
+  </p>
+</details>
 
 <br/>
 
