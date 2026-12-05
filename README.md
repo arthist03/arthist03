@@ -104,25 +104,40 @@ languages:
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img height="175" src="https://github-stats-extended.vercel.app/api?username=arthist03&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&hide=issues,contribs&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&icon_color=1f6feb&text_color=c9d1d9" alt="GitHub Stats" />
+  <img height="170" src="https://github-stats-extended.vercel.app/api?username=arthist03&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&hide=issues,contribs&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&icon_color=1f6feb&text_color=c9d1d9" alt="GitHub Stats" />
   &nbsp;
-  <img height="175" src="https://streak-stats.demolab.com?user=arthist03&theme=github-dark-blue&hide_border=false&border_radius=10&background=161B22&border=30363D&stroke=30363D&ring=58A6FF&fire=58A6FF&currStreakNum=F0F6FC&sideNums=58A6FF&currStreakLabel=58A6FF&sideLabels=8B949E&dates=8B949E&timezone=Asia%2FKolkata" alt="GitHub Streak" />
+  <img height="170" src="https://streak-stats.demolab.com?user=arthist03&card_height=170&theme=github-dark-blue&hide_border=false&border_radius=10&background=161B22&border=30363D&stroke=30363D&ring=58A6FF&fire=58A6FF&currStreakNum=F0F6FC&sideNums=58A6FF&currStreakLabel=58A6FF&sideLabels=8B949E&dates=8B949E&timezone=Asia%2FKolkata" alt="GitHub Streak" />
 </p>
 
 <p align="center">
-  <img height="175" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
+  <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
 </p>
 
-<div align="center">
-<!-- profilescape:start -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/profilescape-output/grid-dark.svg" />
-  <img src="https://raw.githubusercontent.com/arthist03/arthist03/profilescape-output/grid-light.svg" alt="Contribution grid: 451 contributions in the last 12 months" width="100%" />
-</picture>
-
-<!-- profilescape:end -->
-</div>
+<p align="center">
+  <a href="https://github.com/arthist03?tab=overview&from=2026-01-01&to=2026-12-31">
+    <img src="https://img.shields.io/badge/2026-238636?style=for-the-badge" alt="2026 Contributions"/>
+  </a>
+  <a href="https://github.com/arthist03?tab=overview&from=2025-01-01&to=2025-12-31">
+    <img src="https://img.shields.io/badge/2025-161b22?style=for-the-badge" alt="2025 Contributions"/>
+  </a>
+  <a href="https://github.com/arthist03?tab=overview&from=2024-01-01&to=2024-12-31">
+    <img src="https://img.shields.io/badge/2024-161b22?style=for-the-badge" alt="2024 Contributions"/>
+  </a>
+  <a href="https://github.com/arthist03?tab=overview&from=2023-01-01&to=2023-12-31">
+    <img src="https://img.shields.io/badge/2023-161b22?style=for-the-badge" alt="2023 Contributions"/>
+  </a>
+  <a href="https://github.com/arthist03?tab=overview&from=2022-01-01&to=2022-12-31">
+    <img src="https://img.shields.io/badge/2022-161b22?style=for-the-badge" alt="2022 Contributions"/>
+  </a>
+</p>
 
 <br/>
 
