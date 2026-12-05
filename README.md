@@ -113,6 +113,7 @@ languages:
   <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
 </p>
 
+<!-- Contribution Heatmap -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
