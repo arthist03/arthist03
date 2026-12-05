@@ -115,13 +115,11 @@ languages:
 
 <!-- Contribution Heatmap -->
 <p align="center">
-  <a href="https://arthkadiya.me/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
-      <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
+    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
+  </picture>
 </p>
 
 <br/>
