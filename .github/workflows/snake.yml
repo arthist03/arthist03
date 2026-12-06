@@ -2,7 +2,10 @@ name: Generate Green Contribution Grid
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 * * * *"
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate smooth multi-year green contribution SVGs
+      - name: Generate steady dark & light green contribution SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
@@ -22,13 +25,12 @@ jobs:
 
           token = os.environ["GITHUB_TOKEN"]
           user = os.environ["USERNAME"]
-          years = [2026, 2025, 2024, 2023, 2022]
           months = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
           query = """
-          query($login: String!, $from: DateTime!, $to: DateTime!) {
+          query($login: String!) {
             user(login: $login) {
-              contributionsCollection(from: $from, to: $to) {
+              contributionsCollection {
                 contributionCalendar {
                   totalContributions
                   weeks {
@@ -44,28 +46,22 @@ jobs:
           }
           """
 
-          calendars = {}
-          for year in years:
-              payload = json.dumps({
-                  "query": query,
-                  "variables": {
-                      "login": user,
-                      "from": f"{year}-01-01T00:00:00Z",
-                      "to": f"{year}-12-31T23:59:59Z",
-                  },
-              }).encode("utf-8")
-              req = urllib.request.Request(
-                  "https://api.github.com/graphql",
-                  data=payload,
-                  headers={
-                      "Authorization": f"Bearer {token}",
-                      "Content-Type": "application/json",
-                      "User-Agent": f"{user}-contrib-svg",
-                  },
-              )
-              with urllib.request.urlopen(req) as resp:
-                  data = json.loads(resp.read().decode("utf-8"))
-              calendars[year] = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          payload = json.dumps({"query": query, "variables": {"login": user}}).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=payload,
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": f"{user}-contrib-svg",
+              },
+          )
+          with urllib.request.urlopen(req) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+
+          cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          total = cal["totalContributions"]
+          weeks = cal["weeks"]
 
           themes = {
               "dark": {
@@ -75,10 +71,6 @@ jobs:
                   "title": "#e6edf3",
                   "accent": "#39d353",
                   "label": "#8b949e",
-                  "pill_bg": "#21262d",
-                  "pill_text": "#8b949e",
-                  "pill_active_bg": "#238636",
-                  "pill_active_text": "#ffffff",
                   "levels": {
                       "NONE": "#21262d",
                       "FIRST_QUARTILE": "#0e4429",
@@ -94,10 +86,6 @@ jobs:
                   "title": "#1f2328",
                   "accent": "#1a7f37",
                   "label": "#656d76",
-                  "pill_bg": "#eaeef2",
-                  "pill_text": "#656d76",
-                  "pill_active_bg": "#1f883d",
-                  "pill_active_text": "#ffffff",
                   "levels": {
                       "NONE": "#ebedf0",
                       "FIRST_QUARTILE": "#9be9a8",
@@ -109,55 +97,26 @@ jobs:
           }
 
           os.makedirs("dist", exist_ok=True)
-          step_sec = 4
-          total_sec = step_sec * len(years)
 
           for mode, t in themes.items():
-              slides = []
-              for idx, year in enumerate(years):
-                  cal = calendars[year]
-                  total = cal["totalContributions"]
-                  weeks = cal["weeks"]
+              rects = []
+              month_labels = []
+              last_month = None
+              last_x = -99
 
-                  rects = []
-                  month_labels = []
-                  last_month = None
-                  last_x = -99
-
-                  for w_idx, week in enumerate(weeks):
-                      x = 46 + w_idx * 14
-                      days = week["contributionDays"]
-                      if days:
-                          m = int(days[0]["date"][5:7])
-                          if m != last_month and (x - last_x >= 36):
-                              month_labels.append(f'<text x="{x}" y="52" class="label">{months[m]}</text>')
-                              last_month = m
-                              last_x = x
-                      for day in days:
-                          y = 62 + day["weekday"] * 14
-                          fill = t["levels"].get(day["contributionLevel"], t["levels"]["NONE"])
-                          rects.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2.5" fill="{fill}"/>')
-
-                  pills = []
-                  for p_idx, p_year in enumerate(years):
-                      px = 556 + p_idx * 48
-                      is_active = (p_year == year)
-                      p_bg = t["pill_active_bg"] if is_active else t["pill_bg"]
-                      p_fg = t["pill_active_text"] if is_active else t["pill_text"]
-                      pills.append(
-                          f'<rect x="{px}" y="12" width="42" height="20" rx="6" fill="{p_bg}"/>'
-                          f'<text x="{px + 21}" y="26" text-anchor="middle" class="pill" fill="{p_fg}">{p_year}</text>'
-                      )
-
-                  delay = round(idx * step_sec - 0.6, 2)
-                  slides.append(
-                      f'<g class="slide" style="animation-delay: {delay}s">'
-                      f'<text x="20" y="27" class="title"><tspan class="count">{total:,}</tspan> contributions in {year}</text>'
-                      f'{"".join(pills)}'
-                      f'{"".join(month_labels)}'
-                      f'{"".join(rects)}'
-                      f'</g>'
-                  )
+              for w_idx, week in enumerate(weeks):
+                  x = 46 + w_idx * 14
+                  days = week["contributionDays"]
+                  if days:
+                      m = int(days[0]["date"][5:7])
+                      if m != last_month and (x - last_x >= 36):
+                          month_labels.append(f'<text x="{x}" y="52" class="label">{months[m]}</text>')
+                          last_month = m
+                          last_x = x
+                  for day in days:
+                      y = 62 + day["weekday"] * 14
+                      fill = t["levels"].get(day["contributionLevel"], t["levels"]["NONE"])
+                      rects.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2.5" fill="{fill}"/>')
 
               legend_vals = [
                   t["levels"]["NONE"],
@@ -176,21 +135,14 @@ jobs:
               .title {{ font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["title"]}; }}
               .count {{ fill: {t["accent"]}; }}
               .label {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["label"]}; }}
-              .pill {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-              .slide {{ opacity: 0; animation: fadeCycle {total_sec}s ease-in-out infinite; }}
-              @keyframes fadeCycle {{
-                0% {{ opacity: 0; }}
-                3% {{ opacity: 1; }}
-                17% {{ opacity: 1; }}
-                20% {{ opacity: 0; }}
-                100% {{ opacity: 0; }}
-              }}
             </style>
             <rect x="0.5" y="0.5" width="819" height="185" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>
+            <text x="20" y="27" class="title"><tspan class="count">{total:,}</tspan> contributions in the last year</text>
             <text x="16" y="86" class="label">Mon</text>
             <text x="16" y="114" class="label">Wed</text>
             <text x="16" y="142" class="label">Fri</text>
-            {"".join(slides)}
+            {"".join(month_labels)}
+            {"".join(rects)}
             <text x="672" y="173" class="label">Less</text>
             {legend}
             <text x="778" y="173" class="label">More</text>
