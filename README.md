@@ -104,13 +104,13 @@ languages:
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img height="170" src="https://github-stats-extended.vercel.app/api?username=arthist03&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&hide=issues,contribs&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&icon_color=1f6feb&text_color=c9d1d9" alt="GitHub Stats" />
+  <img height="170" src="https://github-stats-extended.vercel.app/api?username=arthist03&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&hide=issues,contribs&cache_seconds=1800&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&icon_color=1f6feb&text_color=c9d1d9" alt="GitHub Stats" />
   &nbsp;
   <img height="170" src="https://streak-stats.demolab.com?user=arthist03&card_height=170&theme=github-dark-blue&hide_border=false&border_radius=10&background=161B22&border=30363D&stroke=30363D&ring=58A6FF&fire=58A6FF&currStreakNum=F0F6FC&sideNums=58A6FF&currStreakLabel=58A6FF&sideLabels=8B949E&dates=8B949E&timezone=Asia%2FKolkata" alt="GitHub Streak" />
 </p>
 
 <p align="center">
-  <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
+  <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=arthist03&layout=compact&langs_count=6&card_width=460&cache_seconds=1800&theme=github_dark&hide_border=false&border_radius=10&border_color=30363d&bg_color=161b22&title_color=58a6ff&text_color=c9d1d9" alt="Most Used Languages" />
 </p>
 
 <!-- Contribution Heatmap -->
