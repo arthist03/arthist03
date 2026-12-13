@@ -15,86 +15,94 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate last-year and per-year green contribution SVGs
+      - name: Generate heatmap and blue activity graph SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
         run: |
           python3 - << 'EOF'
-          import json, os, urllib.request
+          import json, math, os, urllib.request
 
           token = os.environ["GITHUB_TOKEN"]
           user = os.environ["USERNAME"]
           months = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-          def fetch_calendar(year=None):
-              if year is None:
-                  query = """
-                  query($login: String!) {
-                    user(login: $login) {
-                      contributionsCollection {
-                        contributionCalendar {
-                          totalContributions
-                          weeks { contributionDays { date contributionLevel weekday } }
-                        }
-                      }
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              name
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                      contributionLevel
+                      weekday
                     }
-                  }"""
-                  variables = {"login": user}
-              else:
-                  query = """
-                  query($login: String!, $from: DateTime!,$to: DateTime!) {
-                    user(login: $login) {
-                      contributionsCollection(from: $from, to:$to) {
-                        contributionCalendar {
-                          totalContributions
-                          weeks { contributionDays { date contributionLevel weekday } }
-                        }
-                      }
-                    }
-                  }"""
-                  variables = {
-                      "login": user,
-                      "from": f"{year}-01-01T00:00:00Z",
-                      "to": f"{year}-12-31T23:59:59Z",
                   }
-              payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
-              req = urllib.request.Request(
-                  "https://api.github.com/graphql",
-                  data=payload,
-                  headers={
-                      "Authorization": f"Bearer {token}",
-                      "Content-Type": "application/json",
-                      "User-Agent": f"{user}-contrib-svg",
-                  },
-              )
-              with urllib.request.urlopen(req) as resp:
-                  return json.loads(resp.read().decode("utf-8"))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+                }
+              }
+            }
+          }
+          """
+
+          payload = json.dumps({"query": query, "variables": {"login": user}}).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=payload,
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": f"{user}-contrib-svg",
+              },
+          )
+          with urllib.request.urlopen(req) as resp:
+              user_data = json.loads(resp.read().decode("utf-8"))["data"]["user"]
+
+          display_name = user_data.get("name") or user
+          cal = user_data["contributionsCollection"]["contributionCalendar"]
+          total = cal["totalContributions"]
+          weeks = cal["weeks"]
 
           themes = {
               "dark": {
-                  "bg": "#161b22", "border": "#30363d", "title": "#e6edf3",
-                  "accent": "#39d353", "label": "#8b949e",
+                  "file": "dist/github-contribution-grid-snake-dark.svg",
+                  "bg": "#161b22",
+                  "border": "#30363d",
+                  "title": "#e6edf3",
+                  "accent": "#39d353",
+                  "label": "#8b949e",
                   "levels": {
-                      "NONE": "#21262d", "FIRST_QUARTILE": "#0e4429",
-                      "SECOND_QUARTILE": "#006d32", "THIRD_QUARTILE": "#26a641",
+                      "NONE": "#21262d",
+                      "FIRST_QUARTILE": "#0e4429",
+                      "SECOND_QUARTILE": "#006d32",
+                      "THIRD_QUARTILE": "#26a641",
                       "FOURTH_QUARTILE": "#39d353",
                   },
               },
               "light": {
-                  "bg": "#ffffff", "border": "#d0d7de", "title": "#1f2328",
-                  "accent": "#1a7f37", "label": "#656d76",
+                  "file": "dist/github-contribution-grid-snake.svg",
+                  "bg": "#ffffff",
+                  "border": "#d0d7de",
+                  "title": "#1f2328",
+                  "accent": "#1a7f37",
+                  "label": "#656d76",
                   "levels": {
-                      "NONE": "#ebedf0", "FIRST_QUARTILE": "#9be9a8",
-                      "SECOND_QUARTILE": "#40c463", "THIRD_QUARTILE": "#30a14e",
+                      "NONE": "#ebedf0",
+                      "FIRST_QUARTILE": "#9be9a8",
+                      "SECOND_QUARTILE": "#40c463",
+                      "THIRD_QUARTILE": "#30a14e",
                       "FOURTH_QUARTILE": "#216e39",
                   },
               },
           }
 
-          def render_svg(cal, heading_suffix, t):
-              total = cal["totalContributions"]
-              weeks = cal["weeks"]
+          os.makedirs("dist", exist_ok=True)
+
+          # 1. Green Contribution Heatmaps (dark & light)
+          for mode, t in themes.items():
               rects, month_labels = [], []
               last_month, last_x = None, -99
 
@@ -112,16 +120,19 @@ jobs:
                       rects.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2.5" fill="{fill}"/>')
 
               legend_vals = [t["levels"][k] for k in ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")]
-              legend = "".join(f'<rect x="{704 + i * 14}" y="164" width="10" height="10" rx="2" fill="{c}"/>' for i, c in enumerate(legend_vals))
+              legend = "".join(
+                  f'<rect x="{704 + i * 14}" y="164" width="10" height="10" rx="2" fill="{c}"/>'
+                  for i, c in enumerate(legend_vals)
+              )
 
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 186" width="100%">
+              svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 186" width="100%">
             <style>
               .title {{ font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["title"]}; }}
               .count {{ fill: {t["accent"]}; }}
               .label {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["label"]}; }}
             </style>
             <rect x="0.5" y="0.5" width="819" height="185" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>
-            <text x="20" y="27" class="title"><tspan class="count">{total:,}</tspan> {heading_suffix}</text>
+            <text x="20" y="27" class="title"><tspan class="count">{total:,}</tspan> contributions in the last year</text>
             <text x="16" y="86" class="label">Mon</text>
             <text x="16" y="114" class="label">Wed</text>
             <text x="16" y="142" class="label">Fri</text>
@@ -131,23 +142,96 @@ jobs:
             {legend}
             <text x="778" y="173" class="label">More</text>
           </svg>"""
+              with open(t["file"], "w", encoding="utf-8") as f:
+                  f.write(svg)
 
-          os.makedirs("dist", exist_ok=True)
+          # 2. Blue 31-Day Activity Graph (matching bg_color=0d1117, color=58a6ff, line=1f6feb, area=true)
+          all_days = [d for w in weeks for d in w["contributionDays"]]
+          last_31 = all_days[-31:]
+          counts = [d["contributionCount"] for d in last_31]
+          day_nums = [int(d["date"][8:10]) for d in last_31]
 
-          # Rolling last 12 months
-          cal_last = fetch_calendar(None)
-          with open("dist/github-contribution-grid-snake-dark.svg", "w", encoding="utf-8") as f:
-              f.write(render_svg(cal_last, "contributions in the last year", themes["dark"]))
-          with open("dist/github-contribution-grid-snake.svg", "w", encoding="utf-8") as f:
-              f.write(render_svg(cal_last, "contributions in the last year", themes["light"]))
+          W, H = 960, 320
+          pad_l, pad_r, pad_t, pad_b = 76, 36, 62, 54
+          plot_w = W - pad_l - pad_r
+          plot_h = H - pad_t - pad_b
 
-          # Individual past years
-          for yr in [2025, 2024, 2023, 2022]:
-              cal_yr = fetch_calendar(yr)
-              with open(f"dist/contrib-{yr}-dark.svg", "w", encoding="utf-8") as f:
-                  f.write(render_svg(cal_yr, f"contributions in {yr}", themes["dark"]))
-              with open(f"dist/contrib-{yr}-light.svg", "w", encoding="utf-8") as f:
-                  f.write(render_svg(cal_yr, f"contributions in {yr}", themes["light"]))
+          raw_max = max(counts) if counts else 1
+          step = max(1, math.ceil(raw_max / 5))
+          if step > 2 and step % 2 == 1:
+              step += 1
+          y_max = step * 5
+
+          n = len(last_31)
+          xs = [pad_l + (i * plot_w / max(1, n - 1)) for i in range(n)]
+          ys = [pad_t + plot_h - (c / y_max) * plot_h for c in counts]
+
+          # Monotone cubic spline (smooth curve, never dips below 0)
+          d_slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
+          m_tan = [0.0] * n
+          m_tan[0] = d_slopes[0]
+          m_tan[-1] = d_slopes[-1]
+          for i in range(1, n - 1):
+              m_tan[i] = 0.0 if d_slopes[i - 1] * d_slopes[i] <= 0 else 0.5 * (d_slopes[i - 1] + d_slopes[i])
+          for i in range(n - 1):
+              if d_slopes[i] == 0:
+                  m_tan[i] = m_tan[i + 1] = 0.0
+              else:
+                  a, b = m_tan[i] / d_slopes[i], m_tan[i + 1] / d_slopes[i]
+                  if a * a + b * b > 9:
+                      tau = 3.0 / math.hypot(a, b)
+                      m_tan[i] = tau * a * d_slopes[i]
+                      m_tan[i + 1] = tau * b * d_slopes[i]
+
+          path_parts = [f"M {xs[0]:.2f} {ys[0]:.2f}"]
+          for i in range(n - 1):
+              h = xs[i + 1] - xs[i]
+              cx1, cy1 = xs[i] + h / 3, ys[i] + m_tan[i] * h / 3
+              cx2, cy2 = xs[i + 1] - h / 3, ys[i + 1] - m_tan[i + 1] * h / 3
+              path_parts.append(f"C {cx1:.2f} {cy1:.2f}, {cx2:.2f} {cy2:.2f}, {xs[i + 1]:.2f} {ys[i + 1]:.2f}")
+          line_d = " ".join(path_parts)
+          area_d = f"{line_d} L {xs[-1]:.2f} {pad_t + plot_h:.2f} L {xs[0]:.2f} {pad_t + plot_h:.2f} Z"
+
+          h_grid = []
+          for k in range(6):
+              val = k * step
+              gy = pad_t + plot_h - (val / y_max) * plot_h
+              h_grid.append(f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{W - pad_r}" y2="{gy:.1f}" class="grid"/>')
+              h_grid.append(f'<text x="{pad_l - 12}" y="{gy + 4:.1f}" text-anchor="end" class="axis">{val}</text>')
+
+          v_grid = []
+          for i in range(n):
+              v_grid.append(f'<line x1="{xs[i]:.1f}" y1="{pad_t}" x2="{xs[i]:.1f}" y2="{pad_t + plot_h}" class="grid"/>')
+              v_grid.append(f'<text x="{xs[i]:.1f}" y="{pad_t + plot_h + 22}" text-anchor="middle" class="axis">{day_nums[i]}</text>')
+
+          dots = "".join(f'<circle cx="{xs[i]:.2f}" cy="{ys[i]:.2f}" r="3.8" fill="#58a6ff"/>' for i in range(n))
+
+          activity_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#1f6feb" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <style>
+              .title {{ font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #58a6ff; }}
+              .axis {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #58a6ff; }}
+              .axis-title {{ font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #58a6ff; }}
+              .grid {{ stroke: #30363d; stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }}
+            </style>
+            <rect width="{W}" height="{H}" fill="#0d1117"/>
+            <text x="{W / 2:.0f}" y="34" text-anchor="middle" class="title">{display_name}'s Contribution Graph</text>
+            <text x="22" y="{pad_t + plot_h / 2:.0f}" text-anchor="middle" transform="rotate(-90 22 {pad_t + plot_h / 2:.0f})" class="axis-title">Contributions</text>
+            <text x="{pad_l + plot_w / 2:.0f}" y="{H - 12}" text-anchor="middle" class="axis-title">Days</text>
+            {"".join(h_grid)}
+            {"".join(v_grid)}
+            <path d="{area_d}" fill="url(#areaGrad)"/>
+            <path d="{line_d}" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-linecap="round"/>
+            {dots}
+          </svg>"""
+
+          with open("dist/activity-graph.svg", "w", encoding="utf-8") as f:
+              f.write(activity_svg)
           EOF
 
       - name: Push SVGs to output branch
