@@ -124,10 +124,8 @@ languages:
 
 <!-- Activity Graph -->
 <p align="center">
-  <img width="95%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=arthist03&bg_color=161b22&color=58a6ff&line=1f6feb&point=58a6ff&area=true&area_color=1f6feb&hide_border=false&border_color=30363d&radius=10" alt="Activity Graph" />
+  <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/activity-graph.svg" alt="Contribution Graph" />
 </p>
-
-<br/>
 
 <!-- Footer -->
 <div align="center">
