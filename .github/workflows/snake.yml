@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "assets/**"
   workflow_dispatch:
 
 permissions:
@@ -15,9 +17,12 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
       - name: Generate heatmap and blue activity graph SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
         run: |
           python3 - << 'EOF'
@@ -68,7 +73,7 @@ jobs:
 
           themes = {
               "dark": {
-                  "file": "dist/github-contribution-grid-snake-dark.svg",
+                  "file": "assets/contrib-dark.svg",
                   "bg": "#161b22",
                   "border": "#30363d",
                   "title": "#e6edf3",
@@ -83,7 +88,7 @@ jobs:
                   },
               },
               "light": {
-                  "file": "dist/github-contribution-grid-snake.svg",
+                  "file": "assets/contrib-light.svg",
                   "bg": "#ffffff",
                   "border": "#d0d7de",
                   "title": "#1f2328",
@@ -99,9 +104,8 @@ jobs:
               },
           }
 
-          os.makedirs("dist", exist_ok=True)
+          os.makedirs("assets", exist_ok=True)
 
-          # 1. Green Contribution Heatmaps (dark & light)
           for mode, t in themes.items():
               rects, month_labels = [], []
               last_month, last_x = None, -99
@@ -145,7 +149,6 @@ jobs:
               with open(t["file"], "w", encoding="utf-8") as f:
                   f.write(svg)
 
-          # 2. Blue 31-Day Activity Graph (matching bg_color=0d1117, color=58a6ff, line=1f6feb, area=true)
           all_days = [d for w in weeks for d in w["contributionDays"]]
           last_31 = all_days[-31:]
           counts = [d["contributionCount"] for d in last_31]
@@ -166,7 +169,6 @@ jobs:
           xs = [pad_l + (i * plot_w / max(1, n - 1)) for i in range(n)]
           ys = [pad_t + plot_h - (c / y_max) * plot_h for c in counts]
 
-          # Monotone cubic spline (smooth curve, never dips below 0)
           d_slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
           m_tan = [0.0] * n
           m_tan[0] = d_slopes[0]
@@ -230,14 +232,13 @@ jobs:
             {dots}
           </svg>"""
 
-          with open("dist/activity-graph.svg", "w", encoding="utf-8") as f:
+          with open("assets/activity-graph.svg", "w", encoding="utf-8") as f:
               f.write(activity_svg)
           EOF
 
-      - name: Push SVGs to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit updated SVGs to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          git diff --cached --quiet || (git commit -m "chore: update contribution graphs" && git push)
