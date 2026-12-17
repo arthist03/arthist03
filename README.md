@@ -116,15 +116,15 @@ languages:
 <!-- Contribution Heatmap -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake.svg" />
-    <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Heatmap" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-light.svg" />
+    <img width="95%" src="./assets/contrib-dark.svg" alt="GitHub Contribution Heatmap" />
   </picture>
 </p>
 
 <!-- Activity Graph -->
 <p align="center">
-  <img width="95%" src="https://raw.githubusercontent.com/arthist03/arthist03/output/activity-graph.svg" alt="Contribution Graph" />
+  <img width="95%" src="./assets/activity-graph.svg" alt="Contribution Graph" />
 </p>
 
 <!-- Footer -->
