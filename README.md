@@ -1,57 +1,51 @@
 <div align="center">
 
-  <!-- Animated Header -->
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=220&section=header&text=Arth%20Kadiya&fontSize=58&fontColor=58a6ff&fontAlignY=35&desc=AI%2FML%20Engineer%20%C2%B7%20MedTech%20Researcher%20%C2%B7%20Biomedical%20Engineer&descSize=17&descColor=c9d1d9&descAlignY=58&animation=fadeIn" alt="Arth Kadiya Header"/>
+  <!-- Header -->
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=210&section=header&text=Arth%20Kadiya&fontSize=58&fontColor=58a6ff&fontAlignY=35&desc=AI%2FML%20Engineer%20%C2%B7%20MedTech%20Researcher%20%C2%B7%20Biomedical%20Engineer&descSize=17&descColor=c9d1d9&descAlignY=58&animation=fadeIn" alt="Arth Kadiya Header"/>
 
-  <!-- Typing Animation -->
+  <!-- Typing Tagline -->
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&multiline=true&repeat=true&width=760&height=90&lines=Masters+in+MedTech+%40+IIT+Jodhpur+%C3%97+AIIMS+Jodhpur;Building+AI+Systems+for+Healthcare+%26+Clinical+Diagnostics;From+Biomedical+Signals+to+Deployable+ML+Pipelines" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&multiline=false&repeat=true&width=760&height=42&lines=Masters+in+Medical+Technologies+%40+IIT+Jodhpur+%C3%97+AIIMS+Jodhpur;Building+AI+Systems+for+Healthcare+%26+Clinical+Diagnostics;From+Biomedical+Signals+to+Deployable+ML+Pipelines" alt="Typing SVG" />
   </a>
 
-  <br/>
+  <br/><br/>
 
-  <!-- Connect Badges -->
-  <a href="https://www.linkedin.com/in/arthkadiya/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
+  <!-- Links -->
   <a href="https://arthkadiya.me/">
     <img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=58a6ff" alt="Portfolio"/>
+  </a>
+  <a href="https://www.linkedin.com/in/arthkadiya/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
   <a href="mailto:arthpk09@gmail.com">
     <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/>
   </a>
-  <img src="https://komarev.com/ghpvc/?username=arthist03&style=for-the-badge&color=1f6feb&label=Profile+Views" alt="Profile Views"/>
+  <img src="https://komarev.com/ghpvc/?username=arthist03&style=for-the-badge&color=1f6feb&label=Views" alt="Profile Views"/>
 
 </div>
 
 <br/>
 
-## 🩺 About Me
+## 🩺 Snapshot
 
-```yaml
-name: Arth Kadiya
-role: Masters Student in Medical Technologies (2025–2027)
-institution: IIT Jodhpur × AIIMS Jodhpur
-undergrad: B.Tech Biomedical Engineering — Manipal Institute of Technology (2022–2025)
-location: Jodhpur, Rajasthan, India
-
-focus_areas:
-  - AI/ML for Healthcare & Clinical Diagnostics
-  - Biomedical Signal & Medical Image Processing
-  - Healthcare Automation & Intelligent Systems
-  - Rapid Prototyping & End-to-End ML Deployment
-
-recent_role:
-  title: AI/ML Engineer
-  org: SS Innovations, Gurugram
-  period: Mar 2025 – Jul 2025
-  impact: Healthcare ML models, automation pipelines, biomedical signal & image processing
-
-languages:
-  - Gujarati (Native)
-  - Hindi (Professional)
-  - English (Professional)
-```
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Profile</b><br/><br/>
+      🎓 Masters in Medical Technologies — <b>IIT Jodhpur × AIIMS Jodhpur</b><br/>
+      💼 Ex-AI/ML Engineer — <b>SS Innovations, Gurugram</b><br/>
+      📍 Jodhpur, Rajasthan, India<br/>
+      🌐 Gujarati · Hindi · English
+    </td>
+    <td width="50%" valign="top">
+      <b>Core Focus</b><br/><br/>
+      🧠 AI/ML for Healthcare & Clinical Diagnostics<br/>
+      📈 Biomedical Signal & Medical Image Processing<br/>
+      ⚙️ Healthcare Automation & Intelligent Systems<br/>
+      🚀 Rapid Prototyping & End-to-End ML Deployment
+    </td>
+  </tr>
+</table>
 
 <br/>
 
@@ -63,7 +57,7 @@ languages:
 | :---: | :---: |
 | <img src="https://skillicons.dev/icons?i=python,matlab,kotlin,js&theme=dark" alt="Languages" /> | <img src="https://skillicons.dev/icons?i=tensorflow,pytorch,opencv,sklearn&theme=dark" alt="ML Stack" /> |
 
-| Web & Automation | Tools & Platforms |
+| Web & Backend | Tools & DevOps |
 | :---: | :---: |
 | <img src="https://skillicons.dev/icons?i=html,css,bootstrap,nodejs,npm&theme=dark" alt="Web Stack" /> | <img src="https://skillicons.dev/icons?i=git,github,vscode,pycharm,androidstudio,linux,docker&theme=dark" alt="Tools" /> |
 
@@ -71,33 +65,26 @@ languages:
 
 <br/>
 
-## 🧭 Experience
-
-| Period | Role | Organization | Highlights |
-| :--- | :--- | :--- | :--- |
-| **Mar 2025 – Jul 2025** | **AI/ML Engineer** | SS Innovations, Gurugram | Healthcare ML models, automation pipelines, biomedical signal & image processing |
-| **Sep 2022 – Jun 2024** | **Research & Web Dev** | IEEE EMBS Manipal | Biomedical research projects, market analysis, IT & web development |
-| **Sep 2023 – Oct 2023** | **Full Stack Developer Intern** | IEEE Bombay Section | Module co-lead and full-stack web development |
-| **Jul 2023** | **Biomedical Engineer Intern** | Wockhardt Hospitals, Rajkot | Medical equipment maintenance and diagnostics support |
-| **Apr 2022 – Jul 2022** | **Biomedical Engineer Intern** | Zydus Hospitals, Ahmedabad | Medical device testing, troubleshooting, and clinical team support |
-
-<br/>
-
 ## 📄 Publication
 
 > **Improved classification of term and preterm births from electrohysterogram signals using machine learning with model error features**
 >
-> *Biomedical Signal Processing · Machine Learning · Clinical Obstetrics*
+> `Biomedical Signal Processing` · `Machine Learning` · `Clinical Obstetrics`
 
 <br/>
 
-## 🎓 Education
+## 🧭 Experience & Education
 
-| Period | Degree | Institution |
-| :--- | :--- | :--- |
-| **2025 – 2027** | **Masters in Medical Technology** | IIT Jodhpur × AIIMS Jodhpur |
-| **2022 – 2025** | **B.Tech in Biomedical Engineering** | Manipal Institute of Technology |
-| **2019 – 2022** | **Diploma in Biomedical Engineering** | Ganpat University |
+| Period | Role / Degree | Organization / Institution | Focus |
+| :--- | :--- | :--- | :--- |
+| **2025 – 2027** | **Masters in Medical Technology** | IIT Jodhpur × AIIMS Jodhpur | Clinical AI & MedTech research |
+| **Mar – Jul 2025** | **AI/ML Engineer** | SS Innovations, Gurugram | Healthcare ML models, automation pipelines, biomedical signal & image processing |
+| **2022 – 2025** | **B.Tech Biomedical Engineering** | Manipal Institute of Technology | Undergraduate engineering |
+| **Sep 2022 – Jun 2024** | **Research & Web Dev** | IEEE EMBS Manipal | Biomedical research projects, market analysis, IT & web |
+| **Sep – Oct 2023** | **Full Stack Developer Intern** | IEEE Bombay Section | Module co-lead & full-stack web development |
+| **Jul 2023** | **Biomedical Engineer Intern** | Wockhardt Hospitals, Rajkot | Medical equipment maintenance & diagnostics support |
+| **Apr – Jul 2022** | **Biomedical Engineer Intern** | Zydus Hospitals, Ahmedabad | Medical device testing, troubleshooting & clinical support |
+| **2019 – 2022** | **Diploma in Biomedical Engineering** | Ganpat University | Biomedical instrumentation foundation |
 
 <br/>
 
@@ -127,6 +114,8 @@ languages:
   <img width="95%" src="./assets/activity-graph.svg" alt="Contribution Graph" />
 </p>
 
+<br/>
+
 <!-- Footer -->
 <div align="center">
   <i>"Bridging biomedical engineering and AI—from raw physiological signals to real clinical impact."</i>
@@ -134,4 +123,4 @@ languages:
   <b>⭐ Built by <a href="https://github.com/arthist03">Arth Kadiya</a></b>
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=110&section=footer&animation=fadeIn" alt="Footer"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=120&section=footer&animation=fadeIn" alt="Footer"/>
